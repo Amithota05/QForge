@@ -1,0 +1,11 @@
+# Run Prometheus on the same host as the local console.
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: qforge
+    metrics_path: /api/v1/metrics
+    authorization:
+      type: Bearer
+      credentials_file: ../.qforge/tokens/atelier/auditor
+    static_configs:
+      - targets: ['127.0.0.1:8787']

@@ -1,0 +1,21 @@
+services:
+  qforge:
+    build: .
+    user: "${QFORGE_UID:-1000}:${QFORGE_GID:-1000}"
+    ports: ["127.0.0.1:8787:8787"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 96
+    mem_limit: 512m
+    stop_grace_period: 30s
+    volumes:
+      - type: bind
+        source: ./.qforge/vault
+        target: /state/vault
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./.qforge/master
+        target: /state/master
+        read_only: true
+        bind: {create_host_path: false}

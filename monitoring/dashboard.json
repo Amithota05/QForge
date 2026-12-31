@@ -1,0 +1,113 @@
+{
+  "title": "QForge · Release activity",
+  "uid": "qforge-activity-v1",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Registered projects",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "qforge_projects",
+          "refId": "A",
+          "legendFormat": "Projects",
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "h": 7,
+        "w": 12
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Projects by policy",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "qforge_policy_projects",
+          "refId": "A",
+          "legendFormat": "{{policy}}",
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "h": 7,
+        "w": 12
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Approval and verification activity",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "increase(qforge_operations_total{operation=~\"approve|check|check-failed|reject\"}[5m])",
+          "refId": "A",
+          "legendFormat": "{{operation}}",
+          "instant": false
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "h": 10,
+        "w": 12
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Key lifecycle events",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "expr": "increase(qforge_operations_total{operation=~\"rotate|revoke|policy\"}[5m])",
+          "refId": "A",
+          "legendFormat": "{{operation}}",
+          "instant": false
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "h": 10,
+        "w": 12
+      }
+    }
+  ],
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "Prometheus",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ]
+}

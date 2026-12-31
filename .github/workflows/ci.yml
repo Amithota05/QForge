@@ -1,0 +1,39 @@
+name: QForge checks
+"on": [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - run: go vet ./...
+      - run: go test -count=1 -cover ./...
+      - if: runner.os == 'Linux'
+        run: go test -race ./...
+      - run: go build -trimpath -o bin/ ./cmd/qforge
+      - run: python scripts/demo.py
+      - if: runner.os == 'Linux'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if openssl list -signature-algorithms | grep -i 'ML-DSA-65' >/dev/null; then
+            python3 scripts/demo.py --interop
+          else
+            echo "::warning::Runner OpenSSL lacks ML-DSA-65. Run the interop demo on OpenSSL 3.5+."
+          fi

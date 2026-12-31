@@ -1,0 +1,46 @@
+name: QForge offline verification
+description: Check a dual-signed artifact against trusted public keys on a Linux runner with Go 1.27.5+
+inputs:
+  artifact:
+    description: Artifact path
+    required: true
+  bundle:
+    description: Signature bundle path
+    required: true
+  trust:
+    description: Trust file path
+    required: true
+  trust-sha256:
+    description: Expected lowercase SHA-256 of the trust file from protected configuration
+    required: true
+  org:
+    description: Expected organization
+    required: true
+  project:
+    description: Expected project
+    required: true
+  version:
+    description: Expected release version
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ARTIFACT: ${{ inputs.artifact }}
+        BUNDLE: ${{ inputs.bundle }}
+        TRUST: ${{ inputs.trust }}
+        PIN: ${{ inputs.trust-sha256 }}
+        ORG: ${{ inputs.org }}
+        PROJECT: ${{ inputs.project }}
+        VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        test "$RUNNER_OS" = Linux
+        dir=$(mktemp -d)
+        trap 'rm -rf "$dir"' EXIT
+        cp -- "$TRUST" "$dir/trust.qft"
+        actual=$(sha256sum < "$dir/trust.qft" | cut -d ' ' -f1)
+        [[ "$PIN" =~ ^[a-f0-9]{64}$ && "$PIN" == "$actual" ]] || { echo "Trust pin mismatch"; exit 1; }
+        (cd "$GITHUB_ACTION_PATH" && GOWORK=off GOPROXY=off GOTOOLCHAIN=local go build -buildvcs=false -trimpath -o "$dir/qforge" ./cmd/qforge)
+        "$dir/qforge" verify -org="$ORG" -project="$PROJECT" -version="$VERSION" -file="$ARTIFACT" -bundle="$BUNDLE" -trust="$dir/trust.qft" -policy=dual

@@ -1,0 +1,15 @@
+.qforge/
+.env
+*.token
+*.pem
+*.key
+*.qfs
+*.qft
+*.class
+*.log
+bin/
+dist/
+work/
+.DS_Store
+.idea/
+.vscode/

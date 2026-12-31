@@ -1,0 +1,4 @@
+QForge demo release
+Component: relay-gateway
+Channel: local
+abc

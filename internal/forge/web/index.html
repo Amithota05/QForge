@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QForge · Release signing</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <section id="login">
+      <div class="intro">
+        <div class="brand"><img src="/mark.svg" alt="" />QForge</div>
+        <div class="wire" aria-hidden="true">
+          <svg viewBox="0 0 640 340">
+            <defs>
+              <pattern
+                id="grid"
+                width="28"
+                height="28"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="2" cy="2" r="1.2" fill="#56807c" />
+              </pattern>
+              <g id="layer">
+                <path
+                  d="M320 20 503 114 320 208 137 114Z"
+                  fill="#143837"
+                  stroke="#5abbab"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="M137 114v18l183 94 183-94v-18L320 208Z"
+                  fill="#11302f"
+                  stroke="#368579"
+                />
+                <path
+                  d="M320 208v18M171 114l149 77 149-77-149-77Z"
+                  fill="none"
+                  stroke="#368579"
+                />
+              </g>
+            </defs>
+            <rect width="640" height="340" fill="url(#grid)" />
+            <path
+              d="M0 168h140l100 52m400-56H495l-80 40M0 253h129l93-48m418 47H509l-90-46"
+              fill="none"
+              stroke="#368579"
+              stroke-width="2"
+            />
+            <use href="#layer" y="106" />
+            <use href="#layer" y="53" />
+            <use href="#layer" />
+            <path
+              d="M320 68 396 94Q384 141 320 158 256 141 244 94Z"
+              fill="#64e5c2"
+            />
+            <path
+              d="m287 113 26 14 42-31"
+              stroke="#0a2926"
+              stroke-width="10"
+              fill="none"
+            />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">RELEASE SIGNING &nbsp;/&nbsp; 01</p>
+          <h1>Two signatures.<br />One release.</h1>
+          <p>
+            Review builds and verify their origin with Ed25519 and post-quantum
+            ML-DSA-65.
+          </p>
+        </div>
+      </div>
+      <div class="entry">
+        <form id="access" autocomplete="off">
+          <p class="eyebrow">WORKSPACE ACCESS</p>
+          <h2>Open your console</h2>
+          <p>
+            Choose a role credential from your local tokens folder, or paste its
+            value below.
+          </p>
+          <label class="pick"
+            >Choose token file<input id="credential" type="file"
+          /></label>
+          <label
+            >Access token<input
+              id="token"
+              placeholder="qf_…"
+              type="password"
+              autocomplete="off"
+              required
+              maxlength="67"
+          /></label>
+          <button class="primary" type="submit">Continue &nbsp; →</button>
+          <p class="error" id="loginError" role="alert"></p>
+          <small
+            >The console keeps your token in memory only. Refresh the page to
+            sign out.</small
+          >
+        </form>
+      </div>
+    </section>
+    <section id="shell" hidden>
+      <aside>
+        <div class="brand"><img src="/mark.svg" alt="" />QForge</div>
+        <nav aria-label="Main">
+          <button data-tab="Overview">Overview</button>
+          <button data-tab="Releases">Releases</button>
+          <button data-tab="Keys">Keys &amp; policies</button>
+          <button data-tab="Verify">Verify a release</button>
+          <button data-tab="Audit">Audit log</button>
+        </nav>
+        <div class="identity">
+          <span id="org"></span><b id="role"></b
+          ><button id="exit">Switch credential</button>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <p class="eyebrow" id="crumb"></p>
+            <h1 id="title"></h1>
+          </div>
+          <div class="row">
+            <button id="reload">Refresh</button
+            ><button class="primary" id="start"></button>
+          </div>
+        </header>
+        <div id="page"></div>
+      </main>
+    </section>
+    <dialog id="dialog">
+      <form id="form">
+        <div class="row split">
+          <h2 id="modalTitle"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p class="error" role="alert" id="formError"></p>
+        <button id="submit" class="primary"></button>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
